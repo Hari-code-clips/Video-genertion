@@ -1,0 +1,8 @@
+# Text->image companion app (PRD Appendix C) — FLUX.1-schnell (or SDXL)
+torch>=2.4
+diffusers>=0.30
+transformers>=4.44
+accelerate>=0.33
+sentencepiece>=0.2     # T5 tokenizer (FLUX)
+protobuf>=4.0
+gradio>=4.0

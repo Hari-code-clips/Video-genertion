@@ -1,0 +1,7 @@
+# CogVideoX-5b-I2V companion app (PRD Appendix A)
+torch>=2.4
+diffusers>=0.30
+transformers>=4.44
+accelerate>=0.33
+imageio[ffmpeg]>=2.34
+gradio>=4.0

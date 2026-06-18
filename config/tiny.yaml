@@ -1,0 +1,60 @@
+# tiny — MacBook MPS dev / smoke tests (PRD §3.6, §9)
+name: tiny
+device: mps                 # falls back to cpu if unavailable
+seed: 0
+
+data:
+  resolution: 32            # H = W
+  frames: 8                 # T
+  channels: 1               # C (grayscale)
+  digit_size: 16
+  canvas_size: 32
+  num_classes: 10
+  margin: 2                 # bug guard: digit_size <= canvas_size - margin
+  max_caption_tokens: 32    # L_text
+  # frame-mode sampling probabilities (whole-clip / image->video / interpolation)
+  frame_mode_probs: [0.5, 0.4, 0.1]
+
+model:
+  width: 128                # D
+  depth: 6                  # L
+  n_heads: 4
+  patch: 4                  # p
+  mlp_ratio: 4
+  text_encoder: t5-small    # frozen (Phase 2.75)
+  text_dim: 512             # t5-small encoder hidden size
+  # feature switches (also the PRD ablation knobs, §8 Phase 3)
+  use_temporal: true        # false -> spatial-only image DiT (Phase 1)
+  use_text: true            # text cross-attention (Phase 2.75)
+  use_frame_cond: true      # 2C+1 frame-conditioning channels (Phase 2.5)
+
+diffusion:
+  timesteps: 1000           # T_train
+  schedule: cosine
+  cosine_s: 0.008
+  sampler: ddim
+  sampler_steps: 50
+  min_snr_gamma: 5.0        # Min-SNR loss weighting (0 disables)
+  # classifier-free guidance drop probabilities (independent per signal)
+  p_uncond: 0.1             # class
+  p_uncond_text: 0.1        # text
+  p_uncond_frame: 0.1       # conditioning frame
+
+train:
+  batch_size: 16
+  optimizer: adamw
+  weight_decay: 0.0
+  lr: 1.0e-4
+  warmup_steps: 500
+  ema_decay: 0.999          # ~1k-step time constant — tracks well at tiny-run scale
+                            # (0.9999 lags ~10k steps and washes out samples before ~80k)
+  precision: float32        # MPS: some ops lack fp16/bf16
+  steps: 50000
+  ckpt_every: 1000
+  sample_every: 1000
+  out_dir: runs/tiny
+
+eval:
+  num_clips: 2048           # fixed held-out set
+  guidance_w: 2.0           # class/image
+  guidance_w_text: 4.0

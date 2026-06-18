@@ -1,0 +1,57 @@
+# small — Kaggle T4 real training (PRD §3.6, §9)
+name: small
+device: cuda                # falls back to cpu if unavailable
+seed: 0
+
+data:
+  resolution: 32            # H = W (→ 64 later)
+  frames: 16                # T
+  channels: 1               # C (grayscale)
+  digit_size: 16
+  canvas_size: 32
+  num_classes: 10
+  margin: 2
+  max_caption_tokens: 32    # L_text
+  frame_mode_probs: [0.5, 0.4, 0.1]
+
+model:
+  width: 384                # D
+  depth: 12                 # L
+  n_heads: 6
+  patch: 4                  # p
+  mlp_ratio: 4
+  text_encoder: t5-small
+  text_dim: 512
+  use_temporal: true
+  use_text: true
+  use_frame_cond: true
+
+diffusion:
+  timesteps: 1000           # T_train
+  schedule: cosine
+  cosine_s: 0.008
+  sampler: ddim
+  sampler_steps: 100        # 100–250
+  min_snr_gamma: 5.0        # Min-SNR loss weighting (0 disables)
+  p_uncond: 0.1
+  p_uncond_text: 0.1
+  p_uncond_frame: 0.1
+
+train:
+  batch_size: 32            # 32–64 (grad-accum if OOM)
+  grad_accum: 1
+  optimizer: adamw
+  weight_decay: 0.0
+  lr: 1.0e-4
+  warmup_steps: 1000
+  ema_decay: 0.9999
+  precision: bf16           # AMP on T4
+  steps: 300000
+  ckpt_every: 2000
+  sample_every: 2000
+  out_dir: /kaggle/working/runs/small
+
+eval:
+  num_clips: 2048
+  guidance_w: 2.0           # sweep {1,1.5,2,3,4}
+  guidance_w_text: 4.0      # sweep {2,4,6}

@@ -1,0 +1,18 @@
+# Python env / caches
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# downloaded MNIST
+data/
+
+# checkpoints, eval outputs, periodic samples
+runs/
+
+# generated samples (curated ones are force-added in the repo)
+assets/*.gif
+assets/*.png
+
+*.mp4
+.DS_Store

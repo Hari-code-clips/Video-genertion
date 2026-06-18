@@ -1,0 +1,10 @@
+# Unified studio (PRD Appendix C): FLUX.1-schnell (t2i) + CogVideoX-5b-I2V (i2v)
+# + optional FramePack smooth-long-video backend (VIDEO_BACKEND=framepack)
+torch>=2.4
+diffusers>=0.33          # HunyuanVideoFramepackPipeline (FramePack backend)
+transformers>=4.44
+accelerate>=0.33
+sentencepiece>=0.2
+protobuf>=4.0
+imageio[ffmpeg]>=2.34
+gradio>=4.0

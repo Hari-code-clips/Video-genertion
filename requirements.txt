@@ -1,0 +1,23 @@
+# Core (from-scratch DiT — Phases 0–4)
+torch>=2.4
+torchvision>=0.19
+numpy>=1.26
+pyyaml>=6.0
+imageio>=2.34          # GIF export
+matplotlib>=3.8        # noising visualization, sample grids
+tqdm>=4.66
+pytest>=8.0
+
+# Text conditioning (Phase 2.75) — frozen t5-small
+transformers>=4.44
+
+# Evaluation (Phase 3) — FVD / FID
+scipy>=1.13            # Fréchet distance (matrix sqrt)
+
+# Demo (Phase 3)
+gradio>=4.0
+
+# Companion apps (Appendix A/B) — pretrained CogVideoX via diffusers.
+# Installed separately on the T4; pinned here for reference.
+# diffusers>=0.30
+# accelerate>=0.33
